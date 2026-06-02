@@ -1,0 +1,142 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-color: #000000;
+  --card-bg: #09090b;
+  --card-bg-hover: #121214;
+  --card-border: rgba(255, 255, 255, 0.08);
+  --text-primary: #f4f4f5;
+  --text-secondary: #a1a1aa;
+  --text-tertiary: #52525b;
+  --accent-color: #7C5CFC;
+  --accent-success: #10b981;
+  --accent-error: #ef4444;
+  --font-sans: 'Plus Jakarta Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+html,
+body {
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  margin: 0;
+  padding: 0;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  font-family: var(--font-sans);
+}
+
+/* ========================================== */
+/* КЛИЕНТСКИЕ СТИЛИ ИЗ INDEX.HTML ДЛЯ БЭКЕНДА */
+/* ========================================== */
+
+/* Карточка логов и метрик на шагах скролла */
+.step-metric-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  padding: 20px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+/* macOS Окно Терминала в ScrollStory */
+.mac-terminal {
+  position: absolute;
+  bottom: 24px;
+  left: -20px;
+  width: 260px;
+  height: 150px;
+  background: rgba(19, 22, 29, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8);
+  z-index: 10;
+  opacity: 0;
+  transform: translateY(15px) scale(0.95);
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.mac-terminal.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.terminal-header {
+  height: 28px;
+  background: rgba(255, 255, 255, 0.03);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  position: relative;
+}
+
+.terminal-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.dot-red { background: #ff5f56; }
+.dot-yellow { background: #ffbd2e; }
+.dot-green { background: #27c93f; }
+
+.terminal-title {
+  position: absolute;
+  width: 100%;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-secondary);
+  left: 0;
+}
+
+.terminal-body {
+  flex: 1;
+  padding: 12px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: #38bdf8;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  line-height: 1.4;
+}
+
+.term-line {
+  white-space: nowrap;
+  opacity: 0.9;
+  animation: termFadeIn 0.2s ease-out forwards;
+}
+.term-line.green { color: var(--accent-success); }
+.term-line.white { color: var(--text-primary); }
+.term-line.yellow { color: #fbbf24; }
+
+/* Анимации */
+@keyframes termFadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 0.9; transform: translateY(0); }
+}
+
+@keyframes laserDash {
+  to { stroke-dashoffset: -30; }
+}
+
+.animate-dash {
+  animation: laserDash 0.8s linear infinite;
+}

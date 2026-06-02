@@ -1,0 +1,73 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id           String        @id @default(cuid())
+  username     String        @unique
+  email        String        @unique
+  passwordHash String
+  avatarLetter String        @default("U")
+  createdAt    DateTime      @default(now())
+  subscription Subscription?
+  licenseKeys  LicenseKey[]
+  settings     Settings?
+}
+
+model Subscription {
+  id              String    @id @default(cuid())
+  userId          String    @unique
+  user            User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tier            Tier      @default(STARTER)
+  status          Status    @default(ACTIVE)
+  startDate       DateTime  @default(now())
+  endDate         DateTime?
+  stripeSubId     String?
+}
+
+model LicenseKey {
+  id              String    @id @default(cuid())
+  userId          String
+  user            User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  key             String    @unique
+  isActive        Boolean   @default(true)
+  createdAt       DateTime  @default(now())
+  activations     Activation[]
+}
+
+model Activation {
+  id           String     @id @default(cuid())
+  licenseKeyId String
+  licenseKey   LicenseKey @relation(fields: [licenseKeyId], references: [id], onDelete: Cascade)
+  deviceId     String
+  deviceName   String
+  ip           String
+  createdAt    DateTime   @default(now())
+}
+
+model Settings {
+  id             String  @id @default(cuid())
+  userId         String  @unique
+  user           User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  gtaPath        String  @default("")
+  moonloaderPath String  @default("")
+  outputPath     String  @default("")
+}
+
+enum Tier {
+  STARTER
+  PRO
+  ULTIMATE
+}
+
+enum Status {
+  ACTIVE
+  CANCELLED
+  EXPIRED
+  TRIAL
+}
